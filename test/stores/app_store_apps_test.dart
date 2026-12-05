@@ -18,8 +18,9 @@ void main() {
 
   test('parses the developer apps', () async {
     final apps = await AppStoreApps(
+      _developerId,
       client: MockClient((_) async => ok(fixture)),
-    ).fetch(_developerId);
+    ).fetch();
 
     expect(apps, hasLength(3));
     expect(apps.first.name, isNotEmpty);
@@ -37,8 +38,8 @@ void main() {
       return ok(fixture);
     });
 
-    await AppStoreApps(client: client).fetch(_developerId, language: 'ru');
-    await AppStoreApps(client: client).fetch(_developerId);
+    await AppStoreApps(_developerId, client: client).fetch(language: 'ru');
+    await AppStoreApps(_developerId, client: client).fetch();
 
     expect(uris[0].queryParameters, {
       'id': '284417353',
@@ -52,13 +53,13 @@ void main() {
     final client = MockClient(
       (_) async => ok('{"resultCount":1,"results":[{"wrapperType":"artist"}]}'),
     );
-    expect(await AppStoreApps(client: client).fetch(_developerId), isEmpty);
+    expect(await AppStoreApps(_developerId, client: client).fetch(), isEmpty);
   });
 
   test('a failed response throws with its status', () {
     final client = MockClient((_) async => http.Response('', 503));
     expect(
-      AppStoreApps(client: client).fetch(_developerId),
+      AppStoreApps(_developerId, client: client).fetch(),
       throwsA(
         isA<StoreAppsException>().having(
           (e) => e.statusCode,
@@ -74,13 +75,13 @@ void main() {
       (_) async =>
           ok('{"results":[{"wrapperType":"software","trackName":"x"}]}'),
     );
-    expect(await AppStoreApps(client: client).fetch(_developerId), isEmpty);
+    expect(await AppStoreApps(_developerId, client: client).fetch(), isEmpty);
   });
 
   test('a body without results throws a FormatException', () {
     final client = MockClient((_) async => ok('{"errorMessage":"x"}'));
     expect(
-      AppStoreApps(client: client).fetch(_developerId),
+      AppStoreApps(_developerId, client: client).fetch(),
       throwsFormatException,
     );
   });

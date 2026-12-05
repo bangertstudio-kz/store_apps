@@ -12,7 +12,8 @@ Starting with the App Store only.
   `access-control-allow-origin: *`, checked).
 
 ## Non-goals (for now)
-Google Play, any UI/widgets, caching, publishing to pub.dev.
+Google Play, Microsoft Store, RuStore, Huawei AppGallery (planned, each a
+new `StoreApps` implementation), any UI/widgets, caching, publishing to pub.dev.
 
 ## Approaches
 1. **Official iTunes lookup API** (`itunes.apple.com/lookup?id=<dev>&entity=software&country=..&lang=..`) — chosen: public, stable, JSON, CORS-enabled.
@@ -36,3 +37,11 @@ Google Play, any UI/widgets, caching, publishing to pub.dev.
 
 ## Checks
 Parsing test on a recorded Apple response.
+
+## Structure (open for more stores)
+- `StoreApp`: one store-agnostic model; `id` is a String (store ids differ in kind).
+- `StoreApps`: interface, `Future<List<StoreApp>> fetch({String? language})`.
+  Store-specific inputs (developer id) go to each implementation's constructor,
+  so the interface stays the same for every store.
+- `AppStoreApps(int developerId, {http.Client? client}) implements StoreApps`
+  in `lib/src/stores/`, mapping Apple's JSON itself (the model knows no format).

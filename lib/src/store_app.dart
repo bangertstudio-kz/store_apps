@@ -1,4 +1,4 @@
-/// An app as the App Store lists it.
+/// An app as a store lists it, whichever store that is.
 class StoreApp {
   const StoreApp({
     required this.id,
@@ -12,27 +12,19 @@ class StoreApp {
     this.ratingCount,
   });
 
-  /// One `software` result of Apple's lookup API.
-  factory StoreApp.fromJson(Map<String, dynamic> json) => StoreApp(
-    id: json['trackId'] as int,
-    bundleId: json['bundleId'] as String,
-    name: json['trackName'] as String,
-    iconUrl: (json['artworkUrl512'] ?? json['artworkUrl100']) as String,
-    storeUrl: json['trackViewUrl'] as String,
-    genre: json['primaryGenreName'] as String,
-    price: json['formattedPrice'] as String,
-    rating: (json['averageUserRating'] as num?)?.toDouble(),
-    ratingCount: json['userRatingCount'] as int?,
-  );
+  /// The app's id in its store, e.g. `6754636249` on the App Store.
+  final String id;
 
-  final int id;
+  /// The bundle id (Apple) or package name (Android).
   final String bundleId;
   final String name;
   final String iconUrl;
+
+  /// The app's page in its store.
   final String storeUrl;
   final String genre;
 
-  /// Already formatted for the storefront, e.g. "Бесплатно".
+  /// Already formatted by the store, e.g. "Free", "Бесплатно".
   final String price;
 
   /// Null while the app has no ratings.

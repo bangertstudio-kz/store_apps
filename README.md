@@ -24,13 +24,24 @@
   </a>
 </div>
 
-A pure Dart package that lists a developer's App Store apps as plain data models, for an "our other apps" screen. It draws nothing: the UI is yours.
+A pure Dart package that lists a developer's apps in app stores as plain data models, for an "our other apps" screen. It draws nothing: the UI is yours.
+
+## Stores
+
+- [x] **App Store** — `AppStoreApps`
+- [ ] Google Play
+- [ ] Microsoft Store
+- [ ] RuStore
+- [ ] Huawei AppGallery
+
+Every store is a class of its own behind one interface, `StoreApps`, so adding one changes nothing that exists.
 
 ---
 
 ## Features
 
-* **One call:** `AppStoreApps().fetch(developerId)` returns `List<StoreApp>`
+* **One call:** `AppStoreApps(developerId).fetch()` returns `List<StoreApp>`
+* **One model for every store:** `StoreApp`
 * **Official API:** Apple's public lookup API, no scraping, no key
 * **Localized texts** with an optional `language`
 * **Pure Dart:** Flutter (web included), servers and CLI tools
@@ -71,8 +82,7 @@ class OurApps extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FutureBuilder(
-    future: AppStoreApps().fetch(
-      1846373569,
+    future: AppStoreApps(1846373569).fetch(
       language: Localizations.localeOf(context).languageCode,
     ),
     builder: (context, snapshot) => Column(
@@ -92,13 +102,25 @@ class OurApps extends StatelessWidget {
 
 Create the future once (in `initState` or your state management) rather than in `build`, so a rebuild does not refetch.
 
+Code that only shows apps can take any store as a `StoreApps`:
+
+```dart
+class OurAppsSection {
+  OurAppsSection(this.store); // AppStoreApps(1846373569), later others
+
+  final StoreApps store;
+
+  Future<List<StoreApp>> load(String language) => store.fetch(language: language);
+}
+```
+
 ### Dart
 
 ```dart
 import 'package:store_apps/store_apps.dart';
 
 Future<void> main() async {
-  final apps = await AppStoreApps().fetch(1846373569, language: 'ru');
+  final apps = await AppStoreApps(1846373569).fetch(language: 'ru');
 
   for (final app in apps) {
     print('${app.name} (${app.price}) — ${app.storeUrl}');
@@ -109,6 +131,8 @@ Future<void> main() async {
 ---
 
 ## Languages
+
+### App Store
 
 `language` is optional. It translates the names, descriptions and the price label (`Free` → `Бесплатно`). The genre always comes in English, and prices are those of the US store.
 
@@ -133,19 +157,26 @@ Any other valid language code (`de`, `ja`, `kk`, ...) is accepted and answered i
 
 ## API Reference
 
-### `AppStoreApps`
+### `StoreApps`
+
+The interface every store implements.
 
 | Member | Description |
 |---|---|
-| `AppStoreApps({http.Client? client})` | An optional `http.Client`, e.g. a `MockClient` in tests |
-| `Future<List<StoreApp>> fetch(int developerId, {String? language})` | The developer's apps |
+| `Future<List<StoreApp>> fetch({String? language})` | The developer's apps, texts in `language` where the store has it |
+
+### `AppStoreApps implements StoreApps`
+
+| Member | Description |
+|---|---|
+| `AppStoreApps(int developerId, {http.Client? client})` | The developer id from the App Store link; an optional `http.Client`, e.g. a `MockClient` in tests |
 
 ### `StoreApp`
 
 | Field | Type | Example |
 |---|---|---|
-| `id` | `int` | `6754636249` |
-| `bundleId` | `String` | `com.bangert.emotiontracker` |
+| `id` | `String` | the app's id in its store, `6754636249` |
+| `bundleId` | `String` | bundle id or package name, `com.bangert.emotiontracker` |
 | `name` | `String` | `Equilibrium: AI Task Planner` |
 | `iconUrl` | `String` | 512 px artwork |
 | `storeUrl` | `String` | App Store page |
@@ -156,8 +187,17 @@ Any other valid language code (`de`, `ja`, `kk`, ...) is accepted and answered i
 
 ### Errors
 
-* `StoreAppsException` (with `statusCode`): Apple answered with something other than 200.
+* `StoreAppsException` (with `statusCode`): the store answered with something other than 200.
 * `FormatException`: the answer had no results list.
 * Network errors (`ClientException`, `SocketException`) come through as they are.
 
 A single result missing a field is skipped, so it never loses you the whole list.
+
+---
+
+## Adding a store
+
+1. Create `lib/src/stores/<store>_apps.dart` with a `final class <Store>Apps implements StoreApps`. Its constructor takes what that store needs to find the developer (an id, a name) and an optional `http.Client`.
+2. Map the store's answer to `StoreApp` inside that class: the model knows no store's format.
+3. Export it from `lib/store_apps.dart`, tick it in [Stores](#stores) and add its languages to [Languages](#languages).
+4. Test it with a recorded answer in `test/fixtures/` and a `MockClient`, as `test/stores/app_store_apps_test.dart` does.
