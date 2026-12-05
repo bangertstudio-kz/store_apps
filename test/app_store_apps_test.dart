@@ -30,21 +30,22 @@ void main() {
     expect(apps.last.ratingCount, isNull);
   });
 
-  test('sends id, entity and the locale', () async {
+  test('sends id, entity, country and language', () async {
     final uris = <Uri>[];
     final client = MockClient((request) async {
       uris.add(request.url);
       return ok(fixture);
     });
 
-    await AppStoreApps(client: client).fetch(_developerId, locale: 'ru_RU');
+    await AppStoreApps(client: client)
+        .fetch(_developerId, country: 'RU', language: 'ru');
     await AppStoreApps(client: client).fetch(_developerId);
 
     expect(uris[0].queryParameters, {
       'id': '284417353',
       'entity': 'software',
-      'country': 'ru',
-      'lang': 'ru_ru',
+      'country': 'RU',
+      'lang': 'ru',
     });
     expect(uris[1].queryParameters, {'id': '284417353', 'entity': 'software'});
   });

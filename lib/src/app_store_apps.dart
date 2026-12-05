@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-import 'lookup_query.dart';
 import 'store_app.dart';
 
 /// The lookup answered with something other than 200.
@@ -23,14 +22,20 @@ class AppStoreApps {
   final http.Client _client;
 
   /// The apps of developer [developerId] (the number after `id` in their
-  /// App Store page link), named and priced for
-  /// [locale] (`ru_RU`, `en-US`; in Flutter
-  /// `Localizations.localeOf(context).toString()`).
-  Future<List<StoreApp>> fetch(int developerId, {String? locale}) async {
+  /// App Store page link). [country] picks the store, and so the prices
+  /// (`'RU'`); [language] the names (`'ru'`). In Flutter pass
+  /// `locale.countryCode` and `locale.languageCode`. Omitted, Apple uses
+  /// its default (US) store.
+  Future<List<StoreApp>> fetch(
+    int developerId, {
+    String? country,
+    String? language,
+  }) async {
     final uri = Uri.https('itunes.apple.com', '/lookup', {
       'id': '$developerId',
       'entity': 'software',
-      ...localeParams(locale),
+      'country': ?country,
+      'lang': ?language,
     });
     final response = await _client.get(uri);
     if (response.statusCode != 200) {
