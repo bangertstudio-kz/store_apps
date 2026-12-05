@@ -5,7 +5,7 @@ import 'package:http/testing.dart';
 import 'package:store_apps/store_apps.dart';
 import 'package:test/test.dart';
 
-const _link = 'https://apps.apple.com/ru/developer/apple/id284417353';
+const _developerId = 284417353;
 
 void main() {
   final fixture = File('test/fixtures/lookup.json').readAsStringSync();
@@ -19,7 +19,7 @@ void main() {
   test('parses the developer apps', () async {
     final apps = await AppStoreApps(
       client: MockClient((_) async => ok(fixture)),
-    ).fetch(_link);
+    ).fetch(_developerId);
 
     expect(apps, hasLength(3));
     expect(apps.first.name, isNotEmpty);
@@ -37,8 +37,8 @@ void main() {
       return ok(fixture);
     });
 
-    await AppStoreApps(client: client).fetch(_link, locale: 'ru_RU');
-    await AppStoreApps(client: client).fetch(_link);
+    await AppStoreApps(client: client).fetch(_developerId, locale: 'ru_RU');
+    await AppStoreApps(client: client).fetch(_developerId);
 
     expect(uris[0].queryParameters, {
       'id': '284417353',
@@ -53,13 +53,13 @@ void main() {
     final client = MockClient(
       (_) async => ok('{"resultCount":1,"results":[{"wrapperType":"artist"}]}'),
     );
-    expect(await AppStoreApps(client: client).fetch(_link), isEmpty);
+    expect(await AppStoreApps(client: client).fetch(_developerId), isEmpty);
   });
 
   test('a failed response throws with its status', () {
     final client = MockClient((_) async => http.Response('', 503));
     expect(
-      AppStoreApps(client: client).fetch(_link),
+      AppStoreApps(client: client).fetch(_developerId),
       throwsA(
         isA<StoreAppsException>().having(
           (e) => e.statusCode,
@@ -75,11 +75,14 @@ void main() {
       (_) async =>
           ok('{"results":[{"wrapperType":"software","trackName":"x"}]}'),
     );
-    expect(await AppStoreApps(client: client).fetch(_link), isEmpty);
+    expect(await AppStoreApps(client: client).fetch(_developerId), isEmpty);
   });
 
   test('a body without results throws a FormatException', () {
     final client = MockClient((_) async => ok('{"errorMessage":"x"}'));
-    expect(AppStoreApps(client: client).fetch(_link), throwsFormatException);
+    expect(
+      AppStoreApps(client: client).fetch(_developerId),
+      throwsFormatException,
+    );
   });
 }

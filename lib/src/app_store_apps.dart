@@ -22,12 +22,13 @@ class AppStoreApps {
 
   final http.Client _client;
 
-  /// The apps of the developer behind [developerLink], named and priced for
+  /// The apps of developer [developerId] (the number after `id` in their
+  /// App Store page link), named and priced for
   /// [locale] (`ru_RU`, `en-US`; in Flutter
   /// `Localizations.localeOf(context).toString()`).
-  Future<List<StoreApp>> fetch(String developerLink, {String? locale}) async {
+  Future<List<StoreApp>> fetch(int developerId, {String? locale}) async {
     final uri = Uri.https('itunes.apple.com', '/lookup', {
-      'id': developerIdFrom(developerLink),
+      'id': '$developerId',
       'entity': 'software',
       ...localeParams(locale),
     });
