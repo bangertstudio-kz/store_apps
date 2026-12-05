@@ -6,9 +6,9 @@ apps as data models, so an app can show "our other apps" in its own UI.
 Starting with the App Store only.
 
 ## Goals
-- `AppStoreApps().fetch(developerId, country: ..., language: ...)` → `List<StoreApp>`.
-- Store country and language are passed by the developer as separate values.
-- Works anywhere Dart runs, web included (Apple's lookup sends
+- `AppStoreApps().fetch(developerId, locale: ...)` with a Flutter `Locale` → `List<StoreApp>`.
+- Store country and language come from a Flutter `Locale` the developer passes.
+- Works on every Flutter platform, web included (Apple's lookup sends
   `access-control-allow-origin: *`, checked).
 
 ## Non-goals (for now)
@@ -20,12 +20,11 @@ Google Play, any UI/widgets, caching, publishing to pub.dev.
 3. Hand-maintained JSON list — no automation, defeats the purpose.
 
 ## Design
-- Pure Dart package, sole dependency `http`; `http.Client` injectable for tests.
+- Flutter package (for `Locale`), sole other dependency `http`; `http.Client` injectable for tests.
 - The developer passes the numeric developer id (from their App Store page
   link); no link parsing.
-- `country` and `language` are passed straight through as Apple's `country`
-  and `lang` (in Flutter: `locale.countryCode`, `locale.languageCode`; Apple
-  accepts either case). No parsing in the package.
+- `locale.countryCode` → Apple's `country`, `locale.languageCode` → `lang`,
+  passed through as is (Apple accepts either case). No parsing in the package.
 - A result missing a field is skipped; a body without `results` throws
   `FormatException`.
 - `StoreApp`: `id`, `bundleId`, `name`, `iconUrl`, `storeUrl`, `genre`,

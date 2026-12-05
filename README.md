@@ -7,10 +7,11 @@ No UI: draw it yourself.
 // apps.apple.com/developer/your-name/id123456789 → 123456789
 final apps = await AppStoreApps().fetch(
   123456789,
-  country: locale.countryCode, // 'RU': the store, so the prices
-  language: locale.languageCode, // 'ru': the names
+  // Country picks the store (and prices), language the names.
+  locale: Localizations.localeOf(context),
 );
 // apps: List<StoreApp> — name, iconUrl, storeUrl, price, rating, ...
 ```
 
-Without a country Apple's default (US) store is used.
+Without a locale, or with one that has no country, Apple's default (US)
+store is used.
