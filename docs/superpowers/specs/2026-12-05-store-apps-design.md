@@ -27,8 +27,12 @@ Google Play, any UI/widgets, caching, publishing to pub.dev.
 - `locale` is a string such as `'ru_RU'` / `'en-US'` (in Flutter:
   `Localizations.localeOf(context).toString()`), so the package needs no
   Flutter. Region → `country`, whole tag → `lang`.
-  *My call:* locale without a region (`'ru'`) uses the language code as the
-  country; omitted locale → Apple's default (US storefront).
+  Script codes (`Hans`) are dropped. Locale without a region (`'ru'`) sends
+  only `lang` (Apple's default US storefront, in that language) — a language
+  code is no country (`en` → 400) or the wrong one (`sv` = El Salvador).
+  Omitted locale → Apple's default.
+- A result missing a field is skipped; a body without `results` throws
+  `FormatException`.
 - `StoreApp`: `id`, `bundleId`, `name`, `iconUrl`, `storeUrl`, `genre`,
   `price` (formatted, e.g. "Бесплатно"), `rating`, `ratingCount`
   (nullable when an app has no ratings).

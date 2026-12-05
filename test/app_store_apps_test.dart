@@ -69,4 +69,17 @@ void main() {
       ),
     );
   });
+
+  test('a result missing fields is skipped, not fatal', () async {
+    final client = MockClient(
+      (_) async =>
+          ok('{"results":[{"wrapperType":"software","trackName":"x"}]}'),
+    );
+    expect(await AppStoreApps(client: client).fetch(_link), isEmpty);
+  });
+
+  test('a body without results throws a FormatException', () {
+    final client = MockClient((_) async => ok('{"errorMessage":"x"}'));
+    expect(AppStoreApps(client: client).fetch(_link), throwsFormatException);
+  });
 }

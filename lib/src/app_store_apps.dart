@@ -35,11 +35,23 @@ class AppStoreApps {
     if (response.statusCode != 200) {
       throw StoreAppsException(response.statusCode);
     }
-    final results =
-        (jsonDecode(utf8.decode(response.bodyBytes)) as Map)['results'] as List;
+    final body = jsonDecode(utf8.decode(response.bodyBytes));
+    final results = body is Map ? body['results'] : null;
+    if (results is! List) {
+      throw const FormatException('App Store lookup answered without results');
+    }
     return [
-      for (final result in results.cast<Map<String, dynamic>>())
-        if (result['wrapperType'] == 'software') StoreApp.fromJson(result),
+      for (final result in results.whereType<Map<String, dynamic>>())
+        if (result['wrapperType'] == 'software') ?_parse(result),
     ];
+  }
+
+  /// Null for a result missing a field, so one odd entry doesn't lose the list.
+  static StoreApp? _parse(Map<String, dynamic> json) {
+    try {
+      return StoreApp.fromJson(json);
+    } on TypeError {
+      return null;
+    }
   }
 }

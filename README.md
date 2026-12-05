@@ -11,5 +11,6 @@ final apps = await AppStoreApps().fetch(
 // apps: List<StoreApp> — name, iconUrl, storeUrl, price, rating, ...
 ```
 
-Pass a locale with a region (`kk_KZ`, not `kk`): without one the language
-code is used as the storefront country.
+With a region (`ru_RU`) names and prices come from that country's store;
+with only a language (`ru`) Apple's default (US) store is used, in that
+language.
