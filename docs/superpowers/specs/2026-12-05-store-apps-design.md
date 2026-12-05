@@ -22,7 +22,7 @@ Google Play, any UI/widgets, caching, publishing to pub.dev.
 ## Design
 - Pure Dart package, sole dependency `http`; `http.Client` injectable for tests.
 - The developer passes the numeric developer id (from their App Store page
-  link) and the locale as separate parameters; no link parsing.
+  link); no link parsing.
 - `country` and `language` are passed straight through as Apple's `country`
   and `lang` (in Flutter: `locale.countryCode`, `locale.languageCode`; Apple
   accepts either case). No parsing in the package.
