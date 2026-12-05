@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:ui';
 
 import 'package:http/http.dart' as http;
 
@@ -23,15 +22,20 @@ class AppStoreApps {
   final http.Client _client;
 
   /// The apps of developer [developerId] (the number after `id` in their
-  /// App Store page link). [locale]'s country picks the store, and so the
-  /// prices; its language the names. Without a locale or its country Apple
-  /// uses its default (US) store.
-  Future<List<StoreApp>> fetch(int developerId, {Locale? locale}) async {
+  /// App Store page link). [country] picks the store, and so the prices
+  /// (`'RU'`); [language] the names (`'ru'`). In Flutter pass
+  /// `locale.countryCode` and `locale.languageCode`. Omitted, Apple uses
+  /// its default (US) store.
+  Future<List<StoreApp>> fetch(
+    int developerId, {
+    String? country,
+    String? language,
+  }) async {
     final uri = Uri.https('itunes.apple.com', '/lookup', {
       'id': '$developerId',
       'entity': 'software',
-      'country': ?locale?.countryCode,
-      'lang': ?locale?.languageCode,
+      'country': ?country,
+      'lang': ?language,
     });
     final response = await _client.get(uri);
     if (response.statusCode != 200) {

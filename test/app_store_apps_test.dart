@@ -1,10 +1,9 @@
 import 'dart:io';
-import 'dart:ui';
 
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:store_apps/store_apps.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:test/test.dart';
 
 const _developerId = 284417353;
 
@@ -31,7 +30,7 @@ void main() {
     expect(apps.last.ratingCount, isNull);
   });
 
-  test('sends id, entity and the locale country and language', () async {
+  test('sends id, entity, country and language', () async {
     final uris = <Uri>[];
     final client = MockClient((request) async {
       uris.add(request.url);
@@ -39,7 +38,7 @@ void main() {
     });
 
     await AppStoreApps(client: client)
-        .fetch(_developerId, locale: const Locale('ru', 'RU'));
+        .fetch(_developerId, country: 'RU', language: 'ru');
     await AppStoreApps(client: client).fetch(_developerId);
 
     expect(uris[0].queryParameters, {
