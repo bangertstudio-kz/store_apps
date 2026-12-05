@@ -1,0 +1,41 @@
+name: Dart
+
+on:
+  pull_request:
+    branches: [ "master", "main" ]
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'pubspec.yaml'
+      - '.fvmrc'
+      - '.github/**'
+  push:
+    branches: [ "dev", "master", "main" ]
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'pubspec.yaml'
+      - '.fvmrc'
+      - '.github/**'
+
+jobs:
+  checkout:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+
+      - name: Install dependencies
+        run: dart pub get
+
+      - name: Run tests
+        run: dart test
+
+      - name: Analyze project source
+        run: dart analyze --fatal-infos --fatal-warnings lib/ test/ example/

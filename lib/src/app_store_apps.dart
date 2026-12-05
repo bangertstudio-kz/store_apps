@@ -21,20 +21,19 @@ class AppStoreApps {
 
   final http.Client _client;
 
-  /// The apps of developer [developerId] (the number after `id` in their
-  /// App Store page link). [country] picks the store, and so the prices
-  /// (`'RU'`); [language] the names (`'ru'`). In Flutter pass
-  /// `locale.countryCode` and `locale.languageCode`. Omitted, Apple uses
-  /// its default (US) store.
-  Future<List<StoreApp>> fetch(
-    int developerId, {
-    String? country,
-    String? language,
-  }) async {
+  /// The apps of developer [developerId], the number after `id` in their
+  /// App Store page link (`apps.apple.com/developer/name/id1846373569`).
+  ///
+  /// [language] picks the language of the texts (`'ru'`, `'zh_cn'`); see the
+  /// README for the ones Apple translates. Omitted or untranslated, they
+  /// come in English. Prices are those of the US store.
+  ///
+  /// Throws [StoreAppsException] on a non-200 answer (an unknown language
+  /// gets a 400) and [FormatException] on an unexpected body.
+  Future<List<StoreApp>> fetch(int developerId, {String? language}) async {
     final uri = Uri.https('itunes.apple.com', '/lookup', {
       'id': '$developerId',
       'entity': 'software',
-      'country': ?country,
       'lang': ?language,
     });
     final response = await _client.get(uri);
