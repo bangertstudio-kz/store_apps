@@ -10,14 +10,14 @@
   <a href="https://pub.dev/packages/store_apps/score">
     <img src="https://img.shields.io/pub/points/store_apps?label=Score&logo=dart" alt="Pub Score" />
   </a>
-  <a href="https://github.com/AlexHCJP/store_apps">
-    <img src="https://img.shields.io/github/stars/AlexHCJP/store_apps?style=flat&logo=github&colorB=deeppink&label=Stars" alt="Star on Github" />
+  <a href="https://github.com/bangertstudio-kz/store_apps">
+    <img src="https://img.shields.io/github/stars/bangertstudio-kz/store_apps?style=flat&logo=github&colorB=deeppink&label=Stars" alt="Star on Github" />
   </a>
-  <a href="https://github.com/AlexHCJP/store_apps/actions/workflows/checkout.yml">
-    <img src="https://github.com/AlexHCJP/store_apps/actions/workflows/checkout.yml/badge.svg" alt="Build Status" />
+  <a href="https://github.com/bangertstudio-kz/store_apps/actions/workflows/checkout.yml">
+    <img src="https://github.com/bangertstudio-kz/store_apps/actions/workflows/checkout.yml/badge.svg" alt="Build Status" />
   </a>
-  <a href="https://github.com/AlexHCJP/store_apps/blob/HEAD/LICENSE">
-    <img src="https://img.shields.io/github/license/AlexHCJP/store_apps?label=License&color=red&logo=Leanpub" alt="License" />
+  <a href="https://github.com/bangertstudio-kz/store_apps/blob/HEAD/LICENSE">
+    <img src="https://img.shields.io/github/license/bangertstudio-kz/store_apps?label=License&color=red&logo=Leanpub" alt="License" />
   </a>
   <a href="https://pub.dev/packages/store_apps">
     <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Web%20%7C%20macOS%20%7C%20Windows%20%7C%20Linux-blue.svg?logo=dart" alt="Platform" />

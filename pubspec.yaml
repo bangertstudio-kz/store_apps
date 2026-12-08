@@ -2,11 +2,11 @@ name: store_apps
 description: >-
   Lists a developer's App Store apps as plain data models, for an
   "our other apps" screen. Pure Dart, no UI.
-version: 0.1.0
+version: 0.1.1
 
-homepage: https://github.com/AlexHCJP/store_apps
-repository: https://github.com/AlexHCJP/store_apps
-issue_tracker: https://github.com/AlexHCJP/store_apps/issues
+homepage: https://github.com/bangertstudio-kz/store_apps
+repository: https://github.com/bangertstudio-kz/store_apps
+issue_tracker: https://github.com/bangertstudio-kz/store_apps/issues
 
 topics:
   - app-store
